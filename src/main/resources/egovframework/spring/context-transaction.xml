@@ -17,8 +17,13 @@
 	</tx:advice>
 
 	<aop:config>
+		<!-- Sample 관련 트랜잭션 pointcut/advisor 주석 처리
 		<aop:pointcut id="requiredTx" expression="execution(* egovframework.example.sample..impl.*Impl.*(..))"/>
 		<aop:advisor advice-ref="txAdvice" pointcut-ref="requiredTx" />
+		-->
+		<!-- Board 관련 트랜잭션 pointcut/advisor 추가 -->
+		<aop:pointcut id="boardTx" expression="execution(* egovframework.com.board..*Impl.*(..))"/>
+		<aop:advisor advice-ref="txAdvice" pointcut-ref="boardTx" />
 	</aop:config>
 
 </beans>

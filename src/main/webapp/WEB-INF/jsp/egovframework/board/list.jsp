@@ -1,5 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt" %>
 <html>
 <head>
     <title>게시판 목록</title>
@@ -19,7 +20,7 @@
                 <td>${board.id}</td>
                 <td><a href="/board/view/${board.id}.do">${board.title}</a></td>
                 <td>${board.writer}</td>
-                <td>${board.regDate}</td>
+                <td><fmt:formatDate value="${board.regDate}" pattern="yyyy-MM-dd HH:mm:ss"/></td>
                 <td>
                     <a href="/board/edit/${board.id}.do">수정</a>
                     <form action="/board/delete/${board.id}.do" method="post" style="display:inline;">
