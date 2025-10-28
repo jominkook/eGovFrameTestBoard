@@ -17,9 +17,21 @@
                     <tr>
                         <td class="<spring:message code='image.errorBg' />">
                             <span style="font-family: Tahoma; font-weight: bold; color: #000000; line-height: 150%; width: 440px; height: 70px;">
-                                <spring:message code="error.404" />
-                                <spring:message code="error.500" />
-                                <spring:message code="error.403" />
+                                <% Integer statusCode = (Integer) request.getAttribute("javax.servlet.error.status_code"); %>
+                                <c:choose>
+                                    <c:when test="${statusCode == 404}">
+                                        <spring:message code="error.404" />
+                                    </c:when>
+                                    <c:when test="${statusCode == 500}">
+                                        <spring:message code="error.500" />
+                                    </c:when>
+                                    <c:when test="${statusCode == 403}">
+                                        <spring:message code="error.403" />
+                                    </c:when>
+                                    <c:otherwise>
+                                        알 수 없는 오류가 발생했습니다.
+                                    </c:otherwise>
+                                </c:choose>
                             </span>
                         </td>
                     </tr>

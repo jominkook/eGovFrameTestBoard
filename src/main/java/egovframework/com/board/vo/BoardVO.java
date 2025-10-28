@@ -1,20 +1,14 @@
 package egovframework.com.board.vo;
 
-import java.time.LocalDateTime;
+import java.util.Date;
 
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
 
-@Getter
-@Setter
-@ToString
 public class BoardVO {
     private Long id;
     private String title;
     private String content;
     private String writer;
-    private LocalDateTime regDate;
+    private Date regDate;
 
     public Long getId() {
         return id;
@@ -48,11 +42,11 @@ public class BoardVO {
         this.writer = writer;
     }
 
-    public LocalDateTime getRegDate() {
+    public Date getRegDate() {
         return regDate;
     }
 
-    public void setRegDate(LocalDateTime regDate) {
+    public void setRegDate(Date regDate) {
         this.regDate = regDate;
     }
 

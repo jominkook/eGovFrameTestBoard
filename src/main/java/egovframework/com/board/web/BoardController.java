@@ -22,19 +22,19 @@ public class BoardController {
         List<BoardVO> boardList = boardService.selectBoardList();
         model.addAttribute("boardList", boardList);
         logger.info("게시판 목록 조회: {}건", boardList.size());
-        return "egovframework/board/list";
+        return "list";
     }
 
     @RequestMapping(value = "/view/{id}.do", method = RequestMethod.GET)
     public String view(@PathVariable("id") long id, Model model) {
         BoardVO board = boardService.selectBoard(id);
         model.addAttribute("board", board);
-        return "egovframework/board/view";
+        return "view";
     }
 
     @RequestMapping(value = "/write.do", method = RequestMethod.GET)
     public String writeForm() {
-        return "egovframework/board/write";
+        return "write";
     }
 
     @RequestMapping(value = "/write.do", method = RequestMethod.POST)
@@ -52,7 +52,7 @@ public class BoardController {
     public String editForm(@PathVariable("id") long id, Model model) {
         BoardVO board = boardService.selectBoard(id);
         model.addAttribute("board", board);
-        return "egovframework/board/edit";
+        return "edit";
     }
 
     @RequestMapping(value = "/edit.do", method = RequestMethod.POST)

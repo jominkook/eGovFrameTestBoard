@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:tx="http://www.springframework.org/schema/tx"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
+        http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd">
+
+    <!-- ============================= -->
+    <!-- 1. 컴포넌트 스캔 -->
+    <!-- Service, DAO, Controller 자동 등록 -->
+    <context:component-scan base-package="egovframework.com.board" />
+
+    <!-- ============================= -->
+    <!-- 2. 데이터소스 & 트랜잭션 -->
+    <import resource="classpath:egovframework/spring/context-datasource.xml"/>
+    
+    <tx:annotation-driven transaction-manager="txManager"/>
+    <bean id="txManager" class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
+        <property name="dataSource" ref="dataSource"/>
+    </bean>
+
+    <!-- ============================= -->
+    <!-- 3. MyBatis 설정 -->
+    <bean id="sqlSessionFactory" class="org.mybatis.spring.SqlSessionFactoryBean">
+        <property name="dataSource" ref="dataSource" />
+        <property name="configLocation" value="classpath:/egovframework/sqlmap/example/sql-mapper-config.xml" />
+        <property name="mapperLocations" value="classpath:/egovframework/com/board/mapper/BoardDAO.xml" />
+    </bean>
+
+    <bean id="sqlSession" class="org.mybatis.spring.SqlSessionTemplate">
+        <constructor-arg ref="sqlSessionFactory" />
+    </bean>
+
+    <!-- DAO 등록: @Repository("boardDAO")가 있어도 명시적으로 Bean 등록 가능 -->
+    <bean id="boardDAO" class="egovframework.com.board.dao.BoardDAO">
+        <property name="sqlSession" ref="sqlSession" />
+    </bean>
+
+</beans>

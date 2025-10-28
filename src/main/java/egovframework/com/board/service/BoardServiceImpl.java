@@ -4,6 +4,7 @@ import java.util.List;
 
 import javax.annotation.Resource;
 
+import javax.annotation.Resource;
 import org.springframework.stereotype.Service;
 
 import egovframework.com.board.dao.BoardDAO;
